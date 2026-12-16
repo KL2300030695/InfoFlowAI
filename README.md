@@ -4,7 +4,7 @@
 [![Powered by Genkit](https://img.shields.io/badge/Powered%20by-Genkit-blue)](https://firebase.google.com/docs/genkit)
 [![Tech Stack: Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org/)
 
-InfoWise is a modern, AI-powered knowledge base designed for internal company use. It allows employees to get instant, accurate answers to their questions about company policies, procedures, and internal documentation through a conversational chat interface.
+InfoWise is a modern, AI-powered knowledge base designed for internal company use. Employees can ask questions about company policies, procedures, and internal documentation through a conversational chat interface.
 
 The backend is powered by Google's Genkit and Gemini models, with a secure and scalable infrastructure built on Firebase.
 
@@ -14,7 +14,7 @@ The backend is powered by Google's Genkit and Gemini models, with a secure and s
 
 -   **🤖 AI-Powered Chatbot**: A conversational interface to query your entire knowledge base using natural language.
 -   **📚 Intelligent Document Ingestion**: Easily add new knowledge by pasting text, uploading PDFs, or simply providing a URL. The AI automatically processes and titles the content.
--   **🧠 Context-Aware Conversations**: The chatbot remembers the conversation history to understand follow-up questions and provide relevant answers.
+-   **🧠 Context-Aware Conversations**: The chatbot uses messages from the current chat session to understand follow-up questions.
 -   **🔐 Secure & Role-Based**: Built-in authentication and a role-based access control system, with a dedicated admin dashboard.
 -   **👤 User Management**: Administrators can easily view all users and manage admin privileges from the UI.
 -   **🎨 Modern, Premium UI**: A clean, dark-mode-first interface inspired by top-tier SaaS products, built with Tailwind CSS and shadcn/ui.
@@ -73,6 +73,14 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 ---
+
+## How answers and citations work
+
+1. The chat sends its recent conversation and the titles and contents of the documents loaded from Firestore.
+2. A Genkit flow checks whether the question needs clarification. If it does, the chat asks a follow-up before attempting an answer.
+3. Otherwise, Gemini gets the supplied documents as context and is prompted to answer from them, cite document titles, and say when the information is missing.
+
+This path passes document text directly to the model; it does not select chunks using a vector index. Citations are model-generated titles, not independently verified excerpts. For policy decisions, compare the answer with the cited document. Chat history in this interface is held in page state and resets on reload.
 
 ## 🔥 Firebase & Admin Setup
 

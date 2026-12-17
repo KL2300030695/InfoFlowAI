@@ -54,13 +54,16 @@ npm install
 
 The application uses Google's Generative AI. You need to provide an API key to enable the AI features.
 
-1.  Create an API key from the [Google AI Studio](https://makersuite.google.com/app/apikey).
-2.  In the root of your project, create a file named `.env.local`.
-3.  Add your API key to the file:
+1. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/app/apikey).
+2. In the same directory as `package.json`, create `.env.local`:
 
     ```env
     GEMINI_API_KEY=YOUR_API_KEY_HERE
     ```
+
+3. Restart `npm run dev` after changing the file. Keep the key server-side: do not add a `NEXT_PUBLIC_` prefix or commit the key.
+
+Firebase and Gemini are configured separately. A local Next.js server can still connect to a hosted Firebase project: [Firebase initialization](src/firebase/index.ts) falls back to [the checked-in Firebase web configuration](src/firebase/config.ts) when automatic initialization is unavailable. Before creating test accounts or adding test documents, point your local copy of that configuration at a Firebase project you control for testing, with Authentication and Firestore set up. Do not test with real policy documents or change a shared project's access rules to make local setup work.
 
 ### 3. Running the Development Server
 
